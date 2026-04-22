@@ -1,0 +1,58 @@
+### Variáveis
+@baseUrl = http://localhost:3000
+@formularioId = 1
+
+### 1. Criar um Formulário
+POST {{baseUrl}}/formularios
+Content-Type: application/json
+
+{
+    "nome": "Quiz do Joãozinho"
+}
+
+### 2. Adicionar Questão 1
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+    "formulario_id": {{formularioId}},
+    "enunciado": "Qual o tamanho do meu pé?",
+    "a": "38",
+    "b": "40",
+    "c": "42",
+    "d": "44",
+    "correta": "C"
+}
+
+### 3. Adicionar Questão 2
+POST {{baseUrl}}/questoes
+Content-Type: application/json
+
+{
+    "formulario_id": {{formularioId}},
+    "enunciado": "Qual minha cor favorita?",
+    "a": "Azul",
+    "b": "Verde",
+    "c": "Vermelho",
+    "d": "Preto",
+    "correta": "A"
+}
+
+### 4. Buscar Questões (Simulando o Pai entrando no formulário)
+GET {{baseUrl}}/formularios/{{formularioId}}/questoes
+
+### 5. Enviar Respostas do Pai
+POST {{baseUrl}}/tentativas
+Content-Type: application/json
+
+{
+    "formulario_id": {{formularioId}},
+    "nome_pai": "Carlos Silva",
+    "respostas": [
+        { "questao_id": 1, "escolha": "C" },
+        { "questao_id": 2, "escolha": "B" }
+    ]
+}
+
+### 6. Ver Ranking do Formulário
+GET {{baseUrl}}/formularios/{{formularioId}}/ranking
