@@ -1,19 +1,30 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import pg from 'pg';
+import * as dotenv from 'dotenv' 
+
+dotenv.config()
 
 const server = Fastify();
 const { Pool } = pg;
 
-await server.register(cors, { origin: '*' });
 
-const db = new Pool({
-    user: 'postgres',
-    password: 'senai',
-    host: 'localhost',
-    port: 5432,
-    database: 'familia'
-});
+
+// const db = new Pool({
+//     user: 'postgres',
+//     password: 'senai',
+//     host: 'localhost',
+//     port: 5432,
+//     database: 'familia'
+// });
+
+const poll = new ({
+    connectionString: process.env.url_bd,
+    ssl: {
+        rejectUnauthorized: false
+    }
+})
+
 
 server.post('/formularios', async (request, reply) => {
     const { nome } = request.body;
